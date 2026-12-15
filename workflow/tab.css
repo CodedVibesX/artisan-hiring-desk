@@ -1,0 +1,150 @@
+.tab-workflow{max-width:1190px;margin:auto;overflow-wrap:anywhere}
+.tab-workflow *{box-sizing:border-box;min-width:0}
+.tab-workflow :is(.heading,.toolbar,.route,.item,.trials,.permission,.switches){display:flex;align-items:center;gap:var(--s-3)}
+.tab-workflow :is(.heading,.route,.item){justify-content:space-between}
+.tab-workflow :is(.heading,.toolbar,.trials,.route){flex-wrap:wrap}
+.tab-workflow :is(h2,h3,h4,p){margin:0}
+.tab-workflow h2,.tab-workflow h3{font-size:var(--fs-4);letter-spacing:-.035em;line-height:1.2}
+.tab-workflow h3{font-size:24px}
+.tab-workflow h4{font-size:var(--fs-2);margin-top:var(--s-2)}
+.tab-workflow :is(.kicker,.count,.flag,.num){font:600 var(--fs-0)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.055em}
+.tab-workflow .kicker,.tab-workflow .count{color:var(--accent)}
+.tab-workflow progress{accent-color:var(--accent);width:100%;display:block;height:9px;margin-top:var(--s-1)}
+.tab-workflow :is(.muted,.job,.local,small,.owners,.trials){color:var(--text-dim)}
+.tab-workflow :is(.job,.local,small,.trials){font-size:var(--fs-0)}
+.tab-workflow .toolbar{margin-block:var(--s-4)}
+.tab-workflow .toolbar select{width:min(100%,350px)}
+.tab-workflow .local{margin-left:auto}
+.tab-workflow :is(button,select,input,textarea){font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);min-height:42px;padding:var(--s-2) var(--s-3)}
+.tab-workflow :is(select,input,textarea){width:100%}
+.tab-workflow textarea{resize:vertical}
+.tab-workflow :is(button,summary,select){cursor:pointer}
+.tab-workflow button{font-weight:600}
+.tab-workflow button:hover,.tab-workflow summary:hover{color:var(--accent);border-color:var(--accent)}
+.tab-workflow :focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.tab-workflow .route{background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--accent);padding:var(--s-3) var(--s-4);border-radius:var(--radius);margin-bottom:var(--s-4)}
+.tab-workflow .route strong{display:block;font-size:var(--fs-2)}
+.tab-workflow .route[data-blocked=true]{border-left-color:var(--warn)}
+.tab-workflow .jump,.tab-workflow .add{color:var(--accent);background:var(--surface)}
+.tab-workflow .layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(355px,1fr);gap:var(--s-4);align-items:start}
+.tab-workflow :is(.tree,.decision){border:1px solid var(--line);background:var(--surface);padding:var(--s-4);border-radius:var(--radius)}
+.tab-workflow .decision{position:sticky;top:var(--s-3);scroll-margin-top:var(--s-3)}
+.tab-workflow .mapWrap{container-type:inline-size}
+.tab-workflow .mapBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s-2)}
+.tab-workflow .density{min-height:34px;font-size:var(--fs-0);padding:var(--s-1) var(--s-3);border-radius:var(--radius)}
+.tab-workflow .density[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.tab-workflow .backTree{display:none}
+.tab-workflow .tree{--wire:color-mix(in srgb,var(--text-faint) 70%,var(--line));--space:var(--s-5);position:relative;background:radial-gradient(var(--line) .8px,transparent 1px) 0 0 / 14px 14px,var(--bg);isolation:isolate}
+.tab-workflow .path{display:grid;gap:var(--space)}
+.tab-workflow .tree button{--ink:var(--info);position:relative;display:grid;justify-items:center;gap:0;width:100%;padding:0;margin:0;background:transparent;border:none;text-align:left;scroll-margin:var(--s-3)}
+.tab-workflow .tree :is([data-step=orchestration],[data-step=approval]){--ink:var(--accent)}
+.tab-workflow .tree :is([data-step=evidence],[data-step=advocate]){--ink:var(--ok)}
+.tab-workflow .tree :is([data-step=disputes],[data-step=incident]){--ink:var(--warn)}
+.tab-workflow .tree .stageHead,.tab-workflow .tree .lane{display:flex;align-items:center;gap:var(--s-3);border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:var(--s-2) var(--s-3);width:100%}
+.tab-workflow .path .stageHead{max-width:420px;min-height:56px}
+.tab-workflow .tree .stageIcon{display:grid;place-items:center;flex:none;border-radius:var(--radius);width:36px;height:36px;color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,var(--surface))}
+.tab-workflow .tree button[aria-pressed=true] .stageHead{background:var(--surface-2);box-shadow:0 0 0 1px var(--accent);border-color:var(--accent)}
+.tab-workflow .tree button:hover :is(.stageHead,.lane),.tab-workflow .tree button[aria-pressed=true] .lane{border-color:var(--accent)}
+.tab-workflow .tree button[aria-pressed=true] .stageIcon{background:var(--accent);color:var(--accent-ink)}
+.tab-workflow .nodebody{flex:1}
+.tab-workflow .nodebody strong{font-size:var(--fs-2);font-weight:650}
+.tab-workflow .flag{color:var(--text-dim);font-size:11px;flex:none}
+.tab-workflow .tree .flag{padding:var(--s-1) var(--s-2);border-radius:var(--radius-s);background:var(--bg)}
+.tab-workflow [data-state=now] .flag{color:var(--accent)}
+.tab-workflow [data-state=hold] .flag{color:var(--warn)}
+.tab-workflow [data-state=done] .flag,.tab-workflow .ok{color:var(--ok)}
+.tab-workflow .owners,.tab-workflow .lane{display:block;font-size:var(--fs-1);font-weight:500}
+.tab-workflow .job{display:block}
+.tab-workflow .path button:not(:first-child)::before,.tab-workflow .path + .exception::before,.tab-workflow .exception + .path button:first-child::before{content:'';position:absolute;bottom:100%;left:50%;border-left:2px solid var(--wire);height:var(--space);transform:translateX(-50%);z-index:-1}
+.tab-workflow .path button:not(:first-child)::after,.tab-workflow .exception + .path button:first-child::after{content:'';position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%) rotate(45deg);border:solid var(--wire);border-width:0 2px 2px 0;width:6px;height:6px}
+.tab-workflow .tree .lanes{--inset:16.6667%;position:relative;display:grid;width:100%;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-block:var(--s-4)}
+.tab-workflow .tree .lanes:has(>:last-child:nth-child(2)){--inset:25%}
+.tab-workflow .tree .lanes::before,.tab-workflow .tree .lanes::after{content:'';position:absolute;inset:var(--s-2) var(--inset) auto;border-top:1px solid var(--wire);z-index:-1}
+.tab-workflow .tree .lanes::after{top:auto;bottom:var(--s-2)}
+.tab-workflow .tree .lane{position:relative;width:auto;gap:var(--s-2);margin:0 var(--s-1);padding:var(--s-2);justify-content:center}
+.tab-workflow .lane svg{width:17px;height:17px;flex:none;color:var(--ink)}
+.tab-workflow .tree .lane::before{content:'';position:absolute;inset:calc(-1 * var(--s-2) - 1px) auto;left:50%;border-left:1px solid var(--wire);z-index:-1}
+.tab-workflow .tree .lanes{background:linear-gradient(var(--wire),var(--wire)) center top/2px var(--s-2) no-repeat,linear-gradient(var(--wire),var(--wire)) center bottom/2px var(--s-2) no-repeat}
+.tab-workflow .tree.compact .lanes{display:none}
+.tab-workflow .tree.compact{--space:var(--s-4)}
+.tab-workflow .tree.compact .stageHead{min-height:44px;padding-block:var(--s-1)}
+.tab-workflow .tree.compact .owners{display:none}
+.tab-workflow .exception{margin-block:var(--space);display:grid;position:relative;justify-items:center}
+.tab-workflow .exception .kicker{background:var(--bg);color:var(--text-dim);padding:2px var(--s-2);border:1px solid var(--line);border-radius:24px}
+.tab-workflow .branches,.tab-workflow .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;gap:var(--s-3)}
+.tab-workflow .branches{gap:var(--s-6);position:relative;padding-top:var(--s-2)}
+.tab-workflow .branches:before{content:'';position:absolute;top:50%;width:100%;border-top:1px dashed var(--wire);z-index:-1}
+.tab-workflow .branches:after{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:2px solid var(--wire);transform:translateX(-50%);z-index:-1}
+.tab-workflow .branches .stageHead{border:1px dashed var(--wire);display:grid;grid-template-columns:auto 1fr;gap:var(--s-1) var(--s-2)}
+.tab-workflow .branches .flag{grid-column:2;justify-self:start;background:transparent;padding:0}
+.tab-workflow .branches .nodebody strong{font-size:var(--fs-1)}
+.tab-workflow .branches .stageIcon{grid-row:1/3}
+.tab-workflow .tree.compact .branches .stageHead{padding:var(--s-2)}
+.tab-workflow .tree.compact .branches .flag{font-size:10px}
+.tab-workflow .tree.compact .stageIcon{height:30px;width:30px}
+.tab-workflow .tree.compact .stageIcon svg{width:18px;height:18px}
+.tab-workflow .mode[aria-pressed=true]{background:var(--surface-2);color:var(--text);border-color:var(--line)}
+.tab-workflow :is(.inspection,form,.proof){display:grid;gap:var(--s-3)}
+.tab-workflow .inspection{padding:var(--s-2)}
+.tab-workflow .field{display:grid;gap:var(--s-1);font-weight:600}
+.tab-workflow .field :is(select,input,textarea){font-weight:400}
+.tab-workflow .field :disabled{opacity:1;color:var(--text-dim)}
+.tab-workflow .permission{cursor:pointer;min-height:42px}
+.tab-workflow .permission input{width:18px;min-height:18px;accent-color:var(--accent)}
+.tab-workflow .action,.tab-workflow .action:hover{background:var(--accent);color:var(--accent-ink)}
+.tab-workflow .action:hover{box-shadow:var(--focus)}
+.tab-workflow .notice,.tab-workflow .proof{padding:var(--s-3);background:var(--surface-2);border-radius:var(--radius-s)}
+.tab-workflow .proof{gap:var(--s-1)}
+.tab-workflow .notice.warn{color:var(--warn)}
+.tab-workflow .problem{color:var(--bad)}
+.tab-workflow .problem:empty{display:none}
+.tab-workflow .part{border:1px solid var(--line);border-radius:var(--radius-s)}
+.tab-workflow summary{padding:var(--s-3);font-weight:600;list-style-position:inside}
+.tab-workflow summary .item{display:inline-flex;width:calc(100% - 26px)}
+.tab-workflow .part>:not(summary){margin:0 var(--s-3) var(--s-3)}
+.tab-workflow .trials{padding-top:var(--s-3);border-top:1px solid var(--line)}
+.tab-workflow a{color:var(--info)}
+.tab-workflow .capacity{margin-bottom:var(--s-3);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.tab-workflow .capacity p{margin:var(--s-3);color:var(--text-dim)}
+.tab-workflow .roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));padding-inline:var(--s-3);gap:var(--s-2)}
+.tab-workflow .roster div{background:var(--surface-2);padding:var(--s-2);border-radius:var(--radius-s)}
+.tab-workflow .roster strong{color:var(--accent);font:600 var(--fs-2) var(--mono);margin-right:var(--s-2)}
+@media(max-width:960px){
+ .tab-workflow :is(.tree,.decision){padding:var(--s-3)}
+}
+@media(max-width:800px){
+ .tab-workflow .layout{grid-template-columns:1fr}
+ .tab-workflow .decision{position:static}
+ .tab-workflow .toolbar select{flex:1}
+ .tab-workflow .local{width:100%}
+ .tab-workflow .inspection{padding:var(--s-1)}
+ .tab-workflow .backTree{display:block;margin-left:auto;font-size:var(--fs-0);padding:var(--s-1) var(--s-2)}
+ .tab-workflow .panelBar{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s-1)}
+ .tab-workflow .switches{flex-wrap:wrap;gap:var(--s-1)}
+ .tab-workflow .route{padding:var(--s-3)}
+ .tab-workflow .flag{font-size:10px}
+ .tab-workflow .nodebody strong{font-size:var(--fs-1)}
+ .tab-workflow .heading{gap:var(--s-1)}
+ .tab-workflow h2{font-size:24px}
+ .tab-workflow .count{font-size:11px}
+}
+@container(max-width:490px){
+ .tab-workflow .tree{padding:var(--s-2)}
+ .tab-workflow .tree .stageHead{gap:var(--s-2);padding:var(--s-2)}
+ .tab-workflow .tree .lane{flex-direction:column;gap:var(--s-1);margin-inline:2px;text-align:center;padding-inline:2px;font-size:var(--fs-0)}
+ .tab-workflow .tree .stageIcon{height:30px;width:30px}
+ .tab-workflow .tree .nodebody strong{font-size:var(--fs-1)}
+ .tab-workflow .branches{gap:var(--s-4)}
+ .tab-workflow .tree .branches .stageHead{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start}
+ .tab-workflow .branches .flag{grid-column:1;justify-self:center}
+ .tab-workflow .tree .flag{padding:var(--s-1)}
+}
+@container(max-width:330px){
+ .tab-workflow .tree .lanes{grid-auto-flow:row;gap:var(--s-1);padding:var(--s-2) 0 var(--s-2) var(--s-4)}
+ .tab-workflow .tree .lanes::before{inset:0 auto 0 var(--s-2);border-left:1px solid var(--wire)}
+ .tab-workflow .tree .lanes::after{inset:0 50% 0 var(--s-2);border-bottom:1px solid var(--wire)}
+ .tab-workflow .tree .lanes{background:none}
+ .tab-workflow .tree .lane{flex-direction:row;gap:var(--s-2);justify-content:start;text-align:left;padding:var(--s-1) var(--s-2);margin:0}
+ .tab-workflow .tree .lane::before{inset:50% 100% auto calc(-1 * var(--s-2) - 1px);border-top:1px solid var(--wire)}
+ .tab-workflow .tree .lane>span{display:flex;justify-content:space-between;gap:var(--s-1);flex:1;flex-wrap:wrap}
+}

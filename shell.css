@@ -1,0 +1,95 @@
+/* Artisan Desk design tokens. Names are fixed by desk/CONTRACT.md; builder 1 may tune the values. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0e13;            /* page */
+  --surface: #131821;       /* cards, panels */
+  --surface-2: #1a2130;     /* raised, hover */
+  --line: #263043;          /* borders, rules */
+  --text: #e8edf5;
+  --text-dim: #9aa7ba;
+  --text-faint: #8d9cb2;
+  --accent: #ffb454;        /* the one accent: amber signal */
+  --accent-ink: #1a1203;    /* text on accent */
+  --ok: #5fd39a;
+  --warn: #f2c14e;
+  --bad: #ff6b6b;
+  --info: #6cb6ff;
+  /* one color per vendor, used only as a small mark beside a name */
+  --v-anthropic: #d9a06b;
+  --v-openai: #7fd4c1;
+  --v-xai: #b9a6ff;
+  --v-human: #ffffff;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", "Consolas", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --fs-0: 12px; --fs-1: 14px; --fs-2: 16px; --fs-3: 20px; --fs-4: 28px; --fs-5: 40px;
+  --lh: 1.45;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --radius: 10px; --radius-s: 6px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  --t-fast: 140ms; --t-med: 320ms; --t-slow: 900ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f0ede6; --line: #d9d4c8;
+  --text: #15181d; --text-dim: #4d5766; --text-faint: #5e6878;
+  --accent: #984c00; --accent-ink: #ffffff;
+  --ok: #176b45; --warn: #795900; --bad: #b3261e; --info: #1c5fb0;
+  --v-anthropic: #9a5b22; --v-openai: #0f7a66; --v-xai: #5b43c4; --v-human: #15181d;
+  --shadow: 0 8px 30px rgba(20, 20, 20, .12);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-slow: 0ms; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Keep the shared fixture toolbar inside narrow viewports. */
+.dev-bar { flex-wrap: wrap; }
+
+body { margin:0; background:var(--bg); color:var(--text); font:var(--fs-1)/var(--lh) var(--font) }
+.frame, #panels { max-width:1540px; margin:auto; padding-inline:clamp(var(--s-3),3vw,var(--s-7)) }
+#panels { padding-block:var(--s-5) }
+.frame .mast, .frame h1, .frame nav { display:flex; align-items:center; gap:var(--s-3) }
+.frame .mast { padding-block:var(--s-4) }
+.frame h1 { margin:0 auto 0 0; font-size:var(--fs-3); letter-spacing:-.03em; gap:var(--s-2) }
+.frame h1 svg { color:var(--accent); width:var(--s-6) }
+.frame small { font-size:var(--fs-1); color:var(--accent); letter-spacing:0 }
+.frame button, .unavailable button { background:none; color:var(--text-dim); font:inherit; font-weight:600; border:0; cursor:pointer }
+.frame nav { overflow:auto; border-bottom:1px solid var(--line) }
+.frame [role=tab] { display:flex; align-items:center; gap:var(--s-2); padding:var(--s-3); white-space:nowrap; border-bottom:2px solid transparent; transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease) }
+.frame [role=tab] svg { width:var(--s-4); height:var(--s-4); stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
+.frame [role=tab][aria-selected=true] { color:var(--accent); border-color:currentColor }
+.frame button:hover { color:var(--text) }
+.frame #theme, .unavailable { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:var(--s-4) }
+.frame #theme { padding:0; width:38px; height:38px; font-size:var(--fs-3); color:var(--text) }
+.frame :focus-visible, #panels > :focus-visible, .unavailable button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+.frame #health { position:relative; display:flex; align-items:center; gap:var(--s-2) }
+.frame .dry { color:var(--warn); font:700 var(--fs-0) var(--mono); white-space:nowrap; padding:var(--s-1) var(--s-2); background:var(--surface); border:1px solid currentColor; border-radius:var(--radius-s) }
+.frame .dots i[data-state=reading] { background:var(--info) }
+.frame #health summary, .frame .dots { display:flex; gap:var(--s-2); align-items:center }
+.frame #health summary { border:1px solid var(--line); border-radius:var(--s-5); padding:var(--s-2) var(--s-3); font:600 var(--fs-0) var(--mono); text-transform:uppercase; cursor:pointer; color:var(--text-dim) }
+.frame #health summary:hover, .frame #health [open] summary { color:var(--text); background:var(--surface) }
+.frame .dots { gap:var(--s-1) }
+.frame .dots i { border-radius:50%; width:var(--s-2); height:var(--s-2); background:var(--text-faint) }
+.frame i[data-state=live] { background:var(--ok) }
+.frame i[data-state=stale] { background:var(--warn) }
+.frame i[data-state=offline] { background:var(--bad) }
+.frame i[data-state=unsupported] { background:transparent; box-shadow:inset 0 0 0 1px var(--text-dim) }
+.frame .source-list { position:absolute; top:calc(100% + var(--s-2)); right:0; z-index:30; width:min(350px, calc(100vw - var(--s-6))); box-sizing:border-box; border:1px solid var(--line); border-radius:var(--radius); padding:var(--s-4); background:var(--surface); box-shadow:var(--shadow) }
+.frame .source-list div { display:grid; grid-template-columns:1fr auto 1fr; gap:var(--s-2); padding-top:var(--s-3); color:var(--text-dim); font-size:var(--fs-0); overflow-wrap:anywhere }
+.frame .source-list strong { text-transform:capitalize; color:var(--text) }
+.frame .source-list time { text-align:right; font-family:var(--mono) }
+@media(max-width:640px) {
+  .frame .mast { position:relative; gap:var(--s-2); padding-block:var(--s-3) }
+  .frame #health { position:static; flex-direction:column; gap:0 }
+  .frame .dry { padding:0 var(--s-1) }
+  .frame h1 { display:grid; grid-template-columns:auto auto; gap:0 var(--s-2); line-height:1.2; font-size:var(--fs-2) }
+  .frame h1 svg { grid-row:span 2; width:var(--s-5) }
+  .frame h1 small { font-size:var(--fs-0) }
+  .frame #health summary { display:grid; justify-items:center; gap:var(--s-1); border:none; padding:var(--s-1); font-size:0 }
+  .frame #health summary span { font-size:var(--fs-0) }
+  .frame nav { gap:0; scrollbar-width:thin }
+  .frame [role=tab] svg { display:none }
+  .frame [role=tab] { padding:var(--s-2) var(--s-3); min-height:44px }
+  #panels { padding-block:var(--s-4) }
+}
